@@ -179,3 +179,15 @@ footer .visits b { color: #f2c14e; }
 .cardtile small { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; }
 @media (max-width: 760px) { .cardrow { grid-auto-columns: 62%; gap: 12px; } }
 
+
+/* 2026-11-29 홈과 같은 밝은 포르투 톤 (머리·꼬리만, 본문은 그대로) */
+.top { background: rgba(251,246,236,.95); border-bottom: 1px solid #E4D8C4; }
+.top .brand { font-family: "Gowun Batang", serif; font-weight: 700; color: #2B2520; }
+.top .brand img { border-radius: 50%; }
+.top .nav a:hover { color: #C8643B; }
+footer { background: #FBF6EC; color: #6B6158; border-top: 1px solid #E4D8C4; }
+footer a { color: #1F4E8C; }
+footer a:hover { color: #C8643B; }
+footer .credit { color: #8a7f74; }
+footer .visits { border-color: #E4D8C4; color: #6B6158; }
+footer .visits b { color: #C8643B; }

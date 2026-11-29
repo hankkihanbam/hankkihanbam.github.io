@@ -1,0 +1,78 @@
+<body class="home">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top"><div class="wrap">
+    <a class="brand" href="./"><img src="images/profile.jpg" width="40" height="40" alt="">한끼한밤</a>
+    <nav class="nav" aria-label="주 메뉴">
+{{NAVS}}
+      <a href="#about">소개</a>
+    </nav>
+    <a class="yt" href="{{YT}}" target="_blank" rel="noopener">유튜브</a>
+  </div></header>
+
+  <main id="main">
+  <section class="hero"><div class="wrap">
+    <div>
+      <div class="eyebrow" data-enter><i></i>언젠가 포르투갈에서</div>
+      <h1 data-enter="2"><em>한끼</em>는 식당,<br><b>한밤</b>은 숙소.</h1>
+      <p class="lead" data-enter="3">언젠가 포르투갈에서 작은 식당과 숙소를 여는 게 꿈입니다. 그 꿈을 위해 직접 먹어 보고, 자 본 이야기를 영상과 글로 남깁니다.</p>
+      <div class="cta" data-enter="3"><a class="btn main" href="#recent">최근 이야기 보기</a><a class="btn sub" href="#about">처음 오셨나요?</a></div>
+    </div>
+    <div class="photos" data-enter="2">
+      <span class="tag t1">한끼</span>
+      <figure class="p1"><img src="assets/img/long01-pulpo.jpg" fetchpriority="high" alt="순례길에서 먹은 문어 요리"></figure>
+      <figure class="p2"><img src="assets/img/cam2-albergue.jpg" alt="순례길 알베르게의 침대"></figure>
+      <span class="tag t2">한밤</span>
+    </div>
+  </div></section>
+
+  <div class="tiles" aria-hidden="true"></div>
+
+  <section class="sec" id="recent" aria-labelledby="recent-h"><div class="wrap">
+    <div class="head"><h2 id="recent-h">최근 이야기</h2><a class="more" href="#topics">주제별로 전체 보기</a></div>
+    <div class="grid">
+{{RECENT}}
+    </div>
+  </div></section>
+
+  <section class="sec tint" aria-labelledby="tiles-h"><div class="wrap">
+    <div class="head"><h2 id="tiles-h">주제별로 보기</h2></div>
+    <div class="tgrid">
+{{TILES}}
+    </div>
+  </div></section>
+
+  <div class="sec" id="topics"><div class="wrap">
+{{TOPICS}}
+  </div></div>
+
+  <section class="sec tint dream" id="about" aria-labelledby="about-h"><div class="wrap">
+    <div>
+      <div class="big">Porto,<small>언젠가 여기서 문을 엽니다</small></div>
+      <h2 id="about-h">처음 오셨나요?</h2>
+      <p>2025년 여름, 산티아고 순례길 프랑스길을 32일 동안 걸었습니다. 매일 저녁 처음 보는 사람들과 한 식탁에 앉았고, 낯선 알베르게 침대에서 잠들었어요.</p>
+      <p>김밥 한 줄, 따뜻한 밥 한 그릇, 그리고 푹 잘 수 있는 방 하나. 걷는 사람에게 필요한 건 그 정도였습니다. 그걸 차리는 날까지 먹고, 자고, 기록합니다.</p>
+      <dl class="when">
+        <div><dt>월~토 오후 4시</dt><dd>유튜브 새 영상</dd></div>
+        <div><dt>월·목 저녁 8시</dt><dd>인스타 정보 카드</dd></div>
+        <div><dt>영상이 올라온 날</dt><dd>여기에 글로 정리</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn terra" href="{{YT}}" target="_blank" rel="noopener">유튜브 구독하기 <span class="arr">→</span></a>
+        <a class="btn sub" href="{{IG}}" target="_blank" rel="noopener">인스타그램</a>
+        {{ABOUT_LINK}}
+      </div>
+    </div>
+    <div class="ph"><img src="assets/img/cam4-path.jpg" loading="lazy" alt="순례길 위로 길게 뻗은 흙길"></div>
+  </div></section>
+  </main>
+
+  <footer><div class="wrap">
+    <span>한끼한밤 · 한끼는 식당, 한밤은 숙소</span>
+    <span><a href="{{YT}}" target="_blank" rel="noopener">YouTube</a> · <a href="{{IG}}" target="_blank" rel="noopener">Instagram</a></span>
+    <span class="credit">사진: 직접 찍음 · 일부 그림: AI로 그림</span>
+  </div></footer>
+
+  <script src="assets/counter.js" defer></script>
+</body>
+</html>

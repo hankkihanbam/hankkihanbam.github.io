@@ -1,0 +1,152 @@
+/* 한끼한밤 홈 (2026-11-29 밝은 포르투 톤: 크림 종이 + 아줄레주 파랑 + 테라코타) — 홈(index.html)에서만 씀 */
+:root{
+  --paper:#FBF6EC; --paper2:#F3EADA; --ink:#2B2520; --ink2:#6B6158;
+  --blue:#1F4E8C; --terra:#C8643B; --sun:#F2B544; --line:#E4D8C4;
+  --w:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.75 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.arr{display:inline-block;transition:transform .2s}
+a:hover .arr{transform:translateX(3px)}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:10;background:rgba(251,246,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font:700 22px/1 "Gowun Batang",serif;letter-spacing:-.01em;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.nav{display:flex;gap:28px;font-size:15px;color:var(--ink2)}
+.nav a{position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--terra);transition:width .25s}
+.nav a:hover::after{width:100%}
+.yt{background:var(--terra);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;font-size:15px;white-space:nowrap;transition:transform .15s,background .15s}
+.yt:hover{transform:translateY(-1px);background:#b5562f}
+.yt:active{transform:translateY(1px)}
+
+/* 첫 화면 */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--blue);font-weight:500;margin-bottom:20px}
+.eyebrow i{width:22px;height:2px;background:var(--blue);display:inline-block}
+.hero h1{font:700 64px/1.18 "Gowun Batang",serif;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.hero h1 b{color:var(--blue)}
+.lead{margin-top:24px;font-size:19px;color:var(--ink2);max-width:30em}
+.cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:500;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.sub{border:1.5px solid var(--ink)}
+.btn.terra{background:var(--terra);color:#fff}
+.photos{position:relative;height:540px}
+.photos figure{position:absolute;overflow:hidden;border-radius:18px;box-shadow:0 18px 40px -18px rgba(60,40,20,.35)}
+.photos figure img{width:100%;height:100%;object-fit:cover}
+.photos .p1{left:0;top:0;width:58%;height:78%}
+.photos .p2{right:0;bottom:0;width:52%;height:66%;border:8px solid var(--paper)}
+.photos .tag{position:absolute;z-index:2;background:var(--paper);border-radius:999px;padding:8px 16px;font:700 16px/1 "Gowun Batang",serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.25)}
+.photos .t1{left:16px;top:16px;color:var(--terra)}
+.photos .t2{right:20px;bottom:20px;color:var(--blue)}
+[data-enter]{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+[data-enter="2"]{animation-delay:.12s}[data-enter="3"]{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]{animation:none}}
+
+/* 아줄레주 띠 */
+.tiles{height:44px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23ffffff'/%3E%3Cpath d='M22 4 L40 22 L22 40 L4 22Z' fill='none' stroke='%231F4E8C' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%231F4E8C'/%3E%3Ccircle cx='0' cy='0' r='6' fill='%231F4E8C'/%3E%3Ccircle cx='44' cy='0' r='6' fill='%231F4E8C'/%3E%3Ccircle cx='0' cy='44' r='6' fill='%231F4E8C'/%3E%3Ccircle cx='44' cy='44' r='6' fill='%231F4E8C'/%3E%3C/svg%3E");border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 구역 */
+.sec{padding:96px 0}
+.sec.tint{background:var(--paper2)}
+.head{display:flex;align-items:end;justify-content:space-between;margin-bottom:36px;gap:24px}
+.head h2{font:700 40px/1.25 "Gowun Batang",serif;letter-spacing:-.015em}
+.head p{color:var(--ink2);font-size:16px;margin-top:8px;max-width:36em}
+.more{font-size:15px;color:var(--blue);font-weight:500;border-bottom:1.5px solid currentColor;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{display:block;min-width:0;transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card .img{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--paper2)}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .4s}
+.card.k-card .img img{object-position:center top}
+.card:hover .img img{transform:scale(1.03)}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--ink2)}
+.chip{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px}
+.c-food{background:#F7E1D5;color:#9A4321}.c-camino-trip,.c-camino-info{background:#DDE6F3;color:var(--blue)}
+.c-travel,.c-trips,.c-outdoor,.c-about{background:#F8EBC8;color:#7A5A12}
+.card h3{margin-top:10px;font:700 21px/1.45 "Gowun Batang",serif;word-break:keep-all}
+.card p{margin-top:6px;font-size:15px;color:var(--ink2);word-break:keep-all}
+
+/* 주제 타일 */
+.tgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:240px;gap:20px}
+.tile{position:relative;border-radius:16px;overflow:hidden;color:#fff;min-width:0}
+.tile:first-child{grid-row:span 2}
+.tile.wide{grid-column:span 2}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,20,10,.62))}
+.tile div{position:absolute;left:22px;right:22px;bottom:18px;z-index:2}
+.tile b{font:700 24px/1.3 "Gowun Batang",serif;display:block;word-break:keep-all}
+.tile span{font-size:14px;opacity:.92}
+
+/* 주제별 전체 글 */
+.topic{scroll-margin-top:90px;padding-top:56px}
+.topic:first-child{padding-top:0}
+.topic .head{margin-bottom:28px}
+.topic .head h2{font-size:32px}
+
+/* 꿈 + 소개 */
+.dream .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.big{font:700 120px/1 "Gowun Batang",serif;color:var(--blue);letter-spacing:-.03em}
+.big small{display:block;font-size:30px;color:var(--terra);margin-top:18px;letter-spacing:0}
+.dream h2{font:700 30px/1.3 "Gowun Batang",serif;margin-top:40px}
+.dream p{font-size:18px;color:var(--ink2);margin-top:18px;max-width:26em;word-break:keep-all}
+.dream .ph{aspect-ratio:1/1;border-radius:18px;overflow:hidden}
+.dream .ph img{width:100%;height:100%;object-fit:cover}
+.when{margin-top:28px;display:grid;gap:10px;max-width:26em}
+.when div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:15px}
+.when dt{font-weight:500}.when dd{color:var(--ink2)}
+.dream .cta{margin-top:28px}
+#about{scroll-margin-top:72px}
+
+/* 꼬리 */
+footer{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+footer a{border-bottom:1px solid var(--line)}
+footer .visits{display:none}
+footer .visits.on{display:inline}
+footer .visits b{color:var(--terra)}
+footer .visits .sep{color:var(--line)}
+
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  .nav{display:none}
+  .top .wrap{height:60px}
+  .brand{font-size:20px}.brand img{width:34px;height:34px}
+  .hero{padding:36px 0 56px}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:42px}
+  .lead{font-size:17px}
+  .photos{height:380px}
+  .sec{padding:64px 0}
+  .head h2{font-size:30px}
+  .topic .head h2{font-size:26px}
+  .head{flex-direction:column;align-items:start}
+  .grid{grid-template-columns:1fr;gap:32px}
+  .tgrid{grid-template-columns:1fr 1fr;grid-template-rows:200px;grid-auto-rows:160px}
+  .tile:first-child{grid-row:auto;grid-column:span 2}
+  .tile.wide{grid-column:span 1}
+  .tile.last-odd{grid-column:span 2}
+  .dream .wrap{grid-template-columns:1fr;gap:32px}
+  .big{font-size:80px}.big small{font-size:24px}
+  .topic .grid{grid-template-columns:1fr 1fr;gap:24px 14px}
+  .topic .card h3{font-size:16px;line-height:1.45}
+  .topic .card p{display:none}
+  .topic .meta{font-size:12px;margin-top:10px}
+  .topic .chip{display:none}
+  .tile b{font-size:18px}.tile span{font-size:12px;line-height:1.4;display:block}.tile div{left:14px;right:12px;bottom:12px}
+}
