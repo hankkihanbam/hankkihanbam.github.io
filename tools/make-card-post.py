@@ -59,14 +59,14 @@ head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.g
 head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + 'https://hankkihanbam.github.io/' + imgs[0], head, 1)
 foot = tmpl[tmpl.index('  <footer>'):]
 foot = foot.replace('<script src="../assets/info.js" defer></script>', '<script src="../assets/info.js" defer></script>\n  <script src="../assets/deck.js" defer></script>')
-foot = foot.replace('그림: 순례자의 한끼한밤 (AI로 그린 유화)', '그림: 순례자의 한끼한밤 (AI로 그린 유화, 글자는 직접)')
+foot = foot.replace('그림: 한끼한밤 (AI로 그린 유화)', '그림: 한끼한밤 (AI로 그린 유화, 글자는 직접)')
 
 page = f'''{head}</head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="../"><img src="../images/profile.jpg" alt="">순례자의 한끼한밤</a>
+      <a class="brand" href="../"><img src="../images/profile.jpg" alt="">한끼한밤</a>
       <nav class="nav" aria-label="주 메뉴">
         <a href="../#stories">모든 이야기</a>
         <a href="{NEWCH}" target="_blank" rel="noopener">유튜브</a>
@@ -80,7 +80,7 @@ page = f'''{head}</head>
         <div>
           <div class="tag">정보 카드</div>
           <h1>{e(cfg['title'])}</h1>
-          <div class="meta">순례자의 한끼한밤 · {e(cfg.get('date', ''))} · 카드 {len(imgs)}장</div>
+          <div class="meta">한끼한밤 · {e(cfg.get('date', ''))} · 카드 {len(imgs)}장</div>
         </div>
         <div class="deck">
           <div class="deck-track" tabindex="0" aria-label="카드 {len(imgs)}장, 옆으로 넘겨 보기">

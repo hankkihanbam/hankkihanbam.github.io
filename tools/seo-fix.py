@@ -2,7 +2,7 @@
 import re,glob,json,subprocess,html
 B='https://hankkihanbam.github.io'
 TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
-'index.html':'순례자의 한끼한밤 | 산티아고 순례길·포르투갈 음식 이야기',
+'index.html':'한끼한밤 | 직접 먹고 자 본 기록, 포르투갈 식당·숙소의 꿈',
 'posts/01-tteokbokki.html':'떡볶이 유래, 원래 빨간 음식이 아니었다 | 한끼한밤',
 'posts/02-castella.html':'카스텔라 유래, 400년 전 바다를 건너온 빵 | 한끼한밤',
 'posts/03-eggtart.html':'에그타르트 유래, 1837년부터 지킨 레시피 | 한끼한밤',
@@ -16,7 +16,7 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/camino-03-pyrenees.html':'순례길 첫날, 피레네를 하루 만에 넘은 날 | 한끼한밤',
 'posts/camino-04-meseta.html':'순례길 메세타, 밀밭에 20분 누워 있던 날 | 한끼한밤',
 'posts/camino-05-santiago.html':'순례길 32일째, 산티아고 도착과 순례자 증명서 | 한끼한밤',
-'posts/card-00-intro.html':'순례자의 한끼한밤 소개, 산티아고 순례길 800km 32일 | 한끼한밤',
+'posts/card-00-intro.html':'한끼한밤 소개, 산티아고 순례길 800km 32일 | 한끼한밤',
 'posts/card-01-packing.html':'포르투갈길 준비물 체크리스트, 800km 걷고 정리 | 한끼한밤',
 'posts/long-01-ramen.html':'산티아고 순례길 음식 32일, 제일 그리웠던 건 산꼭대기 라면 | 한끼한밤',
 'posts/camino-tips.html':'산티아고 순례길 준비물·비용, 32일 걷고 정리 | 한끼한밤',
@@ -26,7 +26,7 @@ def git(fmt,f,first=False):
     if not out:  # 아직 커밋 안 한 새 글: 지금 시각
         import datetime; return datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
     return out[-1] if first else out[0]
-pub={'@type':'Organization','name':'순례자의 한끼한밤','url':B+'/','logo':{'@type':'ImageObject','url':B+'/images/profile.jpg'},
+pub={'@type':'Organization','name':'한끼한밤','url':B+'/','logo':{'@type':'ImageObject','url':B+'/images/profile.jpg'},
      'sameAs':['https://www.youtube.com/channel/UC54aWAuI4aS1uYWHjAnIY-w','https://www.instagram.com/hankki_hanbam/']}
 for p in ['index.html']+sorted(glob.glob('posts/*.html')):
     s=open(p).read()
@@ -45,16 +45,16 @@ for p in ['index.html']+sorted(glob.glob('posts/*.html')):
     h1=re.sub(r'<[^>]+>','',re.sub(r'<br\s*\/?>',' ',re.search(r'<h1[^>]*>(.*?)</h1>',s,re.S).group(1))).strip()
     h1=re.sub(r'\s+',' ',html.unescape(h1))
     if p=='index.html':
-        ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','name':'순례자의 한끼한밤','alternateName':'한끼한밤','url':B+'/','inLanguage':'ko'},dict(pub,**{'@id':B+'/#org'})]}
+        ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','name':'한끼한밤','alternateName':'한끼한밤','url':B+'/','inLanguage':'ko'},dict(pub,**{'@id':B+'/#org'})]}
     else:
         ld={'@context':'https://schema.org','@type':'BlogPosting','headline':h1[:110],'description':html.unescape(desc),
             'image':[img],'datePublished':git('%cI',p,True),'dateModified':git('%cI',p),
-            'author':{'@type':'Organization','name':'순례자의 한끼한밤','url':B+'/'},'publisher':pub,
+            'author':{'@type':'Organization','name':'한끼한밤','url':B+'/'},'publisher':pub,
             'mainEntityOfPage':url,'inLanguage':'ko'}
     block=('\n  <!-- seo:start -->\n  <link rel="canonical" href="%s">\n  <meta property="og:url" content="%s">\n'
-           '  <meta property="og:site_name" content="순례자의 한끼한밤">\n  <meta property="og:locale" content="ko_KR">\n'
+           '  <meta property="og:site_name" content="한끼한밤">\n  <meta property="og:locale" content="ko_KR">\n'
            '  <meta name="twitter:card" content="summary_large_image">\n'
-           '  <link rel="alternate" type="application/rss+xml" title="순례자의 한끼한밤" href="%s/feed.xml">\n'
+           '  <link rel="alternate" type="application/rss+xml" title="한끼한밤" href="%s/feed.xml">\n'
            '  <script type="application/ld+json">%s</script>\n  <!-- seo:end -->')%(url,url,B,json.dumps(ld,ensure_ascii=False))
     s=s.replace('</head>',block+'\n</head>',1)
     open(p,'w').write(s)

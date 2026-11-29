@@ -27,7 +27,7 @@ for p in glob.glob('posts/*.html'):
 items.sort(key=lambda x:x[0],reverse=True)
 e=lambda x:html.escape(x,quote=False)
 out=['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0"><channel>',
- f'<title>순례자의 한끼한밤</title><link>{B}/</link><description>순례자에게, 한 끼와 하룻밤을. 산티아고 순례길·포르투갈·음식의 역사 이야기</description><language>ko</language>']
+ f'<title>한끼한밤</title><link>{B}/</link><description>한끼는 식당, 한밤은 숙소. 포르투갈에서 식당과 숙소를 여는 꿈, 그 꿈을 위해 직접 먹어 보고 자 본 기록</description><language>ko</language>']
 for t,d in items:
     out.append(f'<item><title>{e(d["headline"])}</title><link>{d["mainEntityOfPage"]}</link><guid>{d["mainEntityOfPage"]}</guid><description>{e(d["description"])}</description><pubDate>{email.utils.format_datetime(t)}</pubDate></item>')
 out.append('</channel></rss>')

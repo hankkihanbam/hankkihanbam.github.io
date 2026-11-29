@@ -59,7 +59,7 @@ body = f'''<body class="home">
 
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="./"><img src="images/profile.jpg" alt="">순례자의 한끼한밤</a>
+      <a class="brand" href="./"><img src="images/profile.jpg" alt="">한끼한밤</a>
       <nav class="nav" aria-label="주 메뉴">
 {navs}
         <a href="#about">소개</a>
@@ -71,8 +71,8 @@ body = f'''<body class="home">
     <section class="h-intro">
       <div class="wrap h-grid">
         <div class="h-hello">
-          <h1>순례자에게,<br><em>한 끼</em>와 하룻밤을</h1>
-          <p>2025년 산티아고 순례길 800km를 32일 동안 걸었습니다. 그 길에서 먹은 한 끼와 묵은 하룻밤, 우리가 매일 먹는 음식에 담긴 이야기를 영상과 글로 나눕니다.</p>
+          <h1>한끼는 식당,<br><em>한밤</em>은 숙소</h1>
+          <p>언젠가 포르투갈에서 식당과 숙소를 여는 게 꿈인 40대 세 아이 아빠입니다. 그 꿈을 위해 직접 가서 먹어 보고, 자 본 이야기를 영상과 글로 남깁니다. 지금은 2025년 산티아고 순례길 800km, 다음은 후지산·제주도·오키나와예요.</p>
           <nav class="jump" aria-label="주제 바로가기">
 {jump}
             <a href="#about"><b>처음 오셨나요?</b><span>소개</span></a>
@@ -98,10 +98,10 @@ body = f'''<body class="home">
         <div>
           <h2 id="about-h">처음 오셨나요?</h2>
           <p>2025년 여름, 산티아고 순례길 프랑스길을 32일 동안 걸었습니다. 매일 저녁 처음 보는 사람들과 한 식탁에 앉았고, 낯선 알베르게 침대에서 잠들었어요.</p>
-          <p>언젠가 포르투에 순례자를 위한 식당과 숙소를 여는 게 꿈입니다. 그때까지는 길과 음식에 얽힌 이야기를 한 편씩 꺼내 놓을게요.</p>
+          <p>언젠가 포르투갈에서 식당과 숙소를 여는 게 꿈입니다. 그날까지 순례길을 시작으로 후지산, 제주도, 오키나와, 산과 캠핑장에서 직접 먹고 자 본 이야기를 한 편씩 남길게요.</p>
           <dl class="when">
-            <div><dt>월·수·금</dt><dd>1분 영상</dd></div>
-            <div><dt>화·목</dt><dd>인스타 정보 카드</dd></div>
+            <div><dt>월~토 오후 4시</dt><dd>유튜브 새 영상</dd></div>
+            <div><dt>월·목 저녁 8시</dt><dd>인스타 정보 카드</dd></div>
             <div><dt>영상이 올라온 날</dt><dd>여기에 글로 정리</dd></div>
           </dl>
           <div class="actions">
@@ -116,9 +116,9 @@ body = f'''<body class="home">
 
   <footer>
     <div class="wrap">
-      <span>🕯️ 순례자의 한끼한밤 · Hankki Hanbam</span>
+      <span>🕯️ 한끼한밤 · Hankki Hanbam</span>
       <span><a href="{YT}" target="_blank" rel="noopener">YouTube</a> · <a href="{IG}" target="_blank" rel="noopener">Instagram</a></span>
-      <span class="credit">그림: 순례자의 한끼한밤 (AI로 그린 유화) · 사진: 순례길에서 직접 찍음</span>
+      <span class="credit">그림: 한끼한밤 (AI로 그린 유화) · 사진: 직접 찍음</span>
     </div>
   </footer>
 
@@ -126,7 +126,7 @@ body = f'''<body class="home">
 </body>
 </html>
 '''
-head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + '2025년 산티아고 순례길 800km를 32일 동안 걸은 사람이 나누는 음식의 역사와 순례길 이야기. 떡볶이·빵의 뿌리부터 순례길 음식, 포르투갈길 준비물까지 영상과 글로.', head, 1)
+head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + '포르투갈에서 식당과 숙소를 여는 꿈을 가진 40대 세 아이 아빠가 직접 먹어 보고 자 본 기록. 산티아고 순례길 800km부터 후지산·제주도·오키나와, 등산과 캠핑까지 영상과 글로.', head, 1)
 if 'home.css' not in head:
     head = head.replace('<link rel="stylesheet" href="paper.css?v=8">', '<link rel="stylesheet" href="paper.css?v=8">\n  <link rel="stylesheet" href="home.css?v=1">')
 open('index.html', 'w').write(head + body)
