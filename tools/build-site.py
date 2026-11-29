@@ -72,7 +72,7 @@ body = f'''<body class="home">
       <div class="wrap h-grid">
         <div class="h-hello">
           <h1>한끼는 식당,<br><em>한밤</em>은 숙소</h1>
-          <p>언젠가 포르투갈에서 식당과 숙소를 여는 게 꿈인 40대 세 아이 아빠입니다. 그 꿈을 위해 직접 가서 먹어 보고, 자 본 이야기를 영상과 글로 남깁니다. 지금은 2025년 산티아고 순례길 800km, 다음은 후지산·제주도·오키나와예요.</p>
+          <p>언젠가 포르투갈에서 식당과 숙소를 여는 게 꿈입니다. 그 꿈을 위해 직접 가서 먹어 보고, 자 본 이야기를 영상과 글로 남깁니다. 지금은 2025년 산티아고 순례길 800km, 다음은 후지산·제주도·오키나와예요.</p>
           <nav class="jump" aria-label="주제 바로가기">
 {jump}
             <a href="#about"><b>처음 오셨나요?</b><span>소개</span></a>
@@ -126,7 +126,7 @@ body = f'''<body class="home">
 </body>
 </html>
 '''
-head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + '포르투갈에서 식당과 숙소를 여는 꿈을 가진 40대 세 아이 아빠가 직접 먹어 보고 자 본 기록. 산티아고 순례길 800km부터 후지산·제주도·오키나와, 등산과 캠핑까지 영상과 글로.', head, 1)
+head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + '포르투갈에서 식당과 숙소를 여는 꿈을 위해 직접 먹어 보고 자 본 기록. 산티아고 순례길 800km부터 후지산·제주도·오키나와, 등산과 캠핑까지 영상과 글로.', head, 1)
 if 'home.css' not in head:
     head = head.replace('<link rel="stylesheet" href="paper.css?v=8">', '<link rel="stylesheet" href="paper.css?v=8">\n  <link rel="stylesheet" href="home.css?v=1">')
 open('index.html', 'w').write(head + body)
