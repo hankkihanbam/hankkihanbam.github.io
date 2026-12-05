@@ -55,6 +55,25 @@
       "thumb": "card-04-9meals-1.jpg"
     },
     {
+      "file": "long-03-saint-jean",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-03",
+      "title": "파리에서 생장까지, 기차 두 번이면 순례길 출발선",
+      "sub": "TGV 4시간, 1칸짜리 빨간 기차, 그리고 가리비",
+      "thumb": "long03-hero.jpg"
+    },
+    {
+      "file": "08-fisterra",
+      "cat": "camino-info",
+      "kind": "short",
+      "date": "2026-12-02",
+      "title": "순례길의 진짜 끝은 산티아고가 아닙니다",
+      "sub": "산티아고에서 90km, 땅끝 피스테라 0km 표지석",
+      "thumb": "ep8-s1.jpg"
+    },
+    {
       "file": "card-03-albergue",
       "cat": "camino-info",
       "kind": "card",
