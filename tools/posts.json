@@ -45,6 +45,15 @@
   },
   "posts": [
     {
+      "file": "09-konpeito",
+      "cat": "food",
+      "kind": "short",
+      "date": "2026-12-05",
+      "title": "건빵 속 별사탕, 뿌리는 포르투갈입니다",
+      "sub": "콘페이투에서 콘페이토, 그리고 건빵 봉지 속으로",
+      "thumb": "n06-hero.jpg"
+    },
+    {
       "file": "card-04-9meals",
       "cat": "camino-trip",
       "kind": "card",
