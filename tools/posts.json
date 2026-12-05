@@ -45,6 +45,36 @@
   },
   "posts": [
     {
+      "file": "card-04-9meals",
+      "cat": "camino-trip",
+      "kind": "card",
+      "len": "11장",
+      "date": "2026-12-03",
+      "title": "순례길 32일, 제가 먹은 9끼",
+      "sub": "샹그리아부터 해발 1,400m 라면까지",
+      "thumb": "card-04-9meals-1.jpg"
+    },
+    {
+      "file": "card-03-albergue",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-11-30",
+      "title": "알베르게, 처음 가면 놀라는 것들",
+      "sub": "공립·사립, 이층 침대, 밤 10시 소등까지",
+      "thumb": "card-03-albergue-1.jpg"
+    },
+    {
+      "file": "long-02-paris",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "5분",
+      "date": "2026-11-30",
+      "title": "정찰제 56유로인데 200유로 낸 파리 택시",
+      "sub": "한숨도 안 자고 걸은 파리 첫날 15km",
+      "thumb": "long02-hero.jpg"
+    },
+    {
       "file": "07-tempura",
       "cat": "food",
       "kind": "short",

@@ -20,6 +20,9 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/card-01-packing.html':'포르투갈길 준비물 체크리스트, 800km 걷고 정리 | 한끼한밤',
 'posts/long-01-ramen.html':'산티아고 순례길 음식 32일, 제일 그리웠던 건 산꼭대기 라면 | 한끼한밤',
 'posts/camino-tips.html':'산티아고 순례길 준비물·비용, 32일 걷고 정리 | 한끼한밤',
+'posts/long-02-paris.html':'파리 공항 택시 정찰제 56유로인데 200유로 낸 날, 순례길 여행기 | 한끼한밤',
+'posts/card-03-albergue.html':'순례길 알베르게 처음 가면 놀라는 것, 공립·사립·소등 시간 | 한끼한밤',
+'posts/card-04-9meals.html':'산티아고 순례길 음식, 32일 동안 먹은 9끼 실제 사진 | 한끼한밤',
 }
 def git(fmt,f,first=False):
     out=subprocess.run(['git','log',f'--format={fmt}','--',f],capture_output=True,text=True).stdout.split()
