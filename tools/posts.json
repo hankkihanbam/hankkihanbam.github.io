@@ -29,7 +29,7 @@
       "id": "trips",
       "name": "여행 기록",
       "short": "여행",
-      "desc": "순례길 밖의 여행 이야기. (아직 글 없음, 첫 영상과 함께 열림)"
+      "desc": "순례길 밖의 여행 이야기. 2026년 여름 후지산부터."
     },
     {
       "id": "outdoor",
@@ -53,6 +53,24 @@
     "note": "글"
   },
   "posts": [
+    {
+      "file": "fuji-02-lawson",
+      "cat": "trips",
+      "kind": "short",
+      "date": "2026-12-07",
+      "title": "가와구치코 로손, 하루 전엔 없던 후지산",
+      "sub": "같은 자리, 하루 차이",
+      "thumb": "fuji-lawson-05.jpg"
+    },
+    {
+      "file": "fuji-01-climb",
+      "cat": "trips",
+      "kind": "short",
+      "date": "2026-12-07",
+      "title": "후지산 요시다길, 산장에서 자고 밤 12시에 다시 올랐다",
+      "sub": "닫히는 문, 6합목 산장 저녁, 고라이코",
+      "thumb": "fuji-climb-08.jpg"
+    },
     {
       "file": "long-04-pyrenees",
       "cat": "camino-trip",
