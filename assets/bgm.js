@@ -1,8 +1,9 @@
 // 블로그 배경 노래 (2026-12-06): 한끼한밤 테마곡 "한 걸음씩, 여기까지"
-// - 2026-12-07: 자동 재생 없음(접속·첫 화면·첫 터치·글 이동 모두 무음). 오른쪽 아래 '듣기' 버튼을 눌렀을 때만 재생, '끄기'는 즉시 멈춤
+// - 2026-12-07 승모님: 들어오면 바로 재생(브라우저가 막으면 첫 터치·클릭·키 입력 때). '끄기'는 즉시 멈추고 저장 →
+//   새로고침·다른 글·다음 동작에도 다시 안 켜짐. '듣기'를 다시 누를 때만 재개
 // - 오른쪽 아래 둥근 버튼으로 켜고 끔
-// - 다른 글로 옮기면 꺼진 채로 시작. 다시 누르면 듣던 곳부터 이어서(sessionStorage에 재생 위치 저장)
-// - 글 속 유튜브 영상을 누르거나 다른 탭으로 가면 끔(저절로 다시 켜지지 않음)
+// - 다른 글로 옮겨도 듣던 곳부터 이어서(sessionStorage에 재생 위치 저장)
+// - 글 속 유튜브 영상을 누르면 멈춤, 다른 탭에 갔다 오면 이어서
 (function () {
   if (window.__hkBgm) return; window.__hkBgm = true;   // 한 페이지에 하나만
   var me = document.currentScript;
@@ -34,14 +35,15 @@
   var label = btn.querySelector('.t');
 
   var audio = new Audio();
-  audio.preload = 'none';
+  audio.preload = 'auto';
   audio.loop = true;
   audio.volume = 0;
-  // on = 사람이 '듣기'를 눌러서 켜 둔 상태. 이것만이 소리를 낼 수 있음 (자동 재생·재시도 없음)
-  var on = false, loaded = false, fadeT, tries = 0;
+  // off = 사람이 '끄기'를 눌러 저장한 상태(localStorage). off면 어떤 경우에도 소리 안 냄
+  var off = ls(KEY_OFF) === '1', loaded = false, fadeT, tries = 0;
+  var evs = ['pointerdown', 'touchend', 'keydown'];
 
   function show() {
-    var playing = on && !audio.paused;
+    var playing = !off && !audio.paused;
     btn.classList.toggle('on', playing);
     label.textContent = playing ? '테마곡 끄기' : '♪ 테마곡 듣기';
     btn.setAttribute('aria-label', playing ? '배경 노래 끄기' : '배경 노래 듣기: 한 걸음씩, 여기까지');
@@ -50,47 +52,59 @@
   function fadeIn() {
     clearInterval(fadeT);
     fadeT = setInterval(function () {
-      if (!on) { clearInterval(fadeT); return; }
+      if (off) { clearInterval(fadeT); return; }
       audio.volume = Math.min(VOL, audio.volume + 0.03);
       if (audio.volume >= VOL) clearInterval(fadeT);
     }, 60);
   }
   function play() {
+    if (off) return;
     if (!loaded) {
       audio.src = SRC; loaded = true;
       var pos = parseFloat(ss(KEY_POS) || '0');
       if (pos > 0) audio.addEventListener('loadedmetadata', function () { try { audio.currentTime = pos % (audio.duration || 1e9); } catch (e) {} }, { once: true });
     }
+    if (!audio.paused) return;                       // 이미 재생 중이면 또 부르지 않음
     var my = ++tries;
-    audio.volume = 0;
     var p = audio.play();
-    var after = function () { if (!on || my !== tries) { audio.pause(); } else { fadeIn(); } show(); };
-    if (p && p.then) p.then(after).catch(function () { if (my === tries) on = false; show(); });
-    else after();
+    var ok = function () { if (off || my !== tries) audio.pause(); else { unwait(); fadeIn(); } show(); };
+    if (p && p.then) p.then(ok).catch(function () { if (!off) wait(); show(); });  // 브라우저가 막으면 첫 손길까지 기다림
+    else ok();
   }
-  function stop() {
-    on = false; tries++;            // 진행 중인 재생 시도도 무효로
+  function stop(save) {
+    tries++;                                         // 기다리던 재생 시도도 무효
+    unwait();
     clearInterval(fadeT);
-    audio.pause();                  // 즉시 멈춤 (서서히 줄이지 않음)
+    audio.pause();                                   // 즉시 멈춤
     audio.volume = 0;
-    if (audio.currentTime) ss(KEY_POS, String(audio.currentTime));
+    if (save) { off = true; ls(KEY_OFF, '1'); }
     show();
   }
+  // 브라우저가 자동 재생을 막았을 때: 처음 화면을 누르거나 키를 누르면 시작 (버튼 누른 경우는 버튼이 처리)
+  function first(e) { if (btn.contains(e.target)) return; unwait(); play(); }
+  function wait() { evs.forEach(function (n) { document.addEventListener(n, first, true); }); }
+  function unwait() { evs.forEach(function (n) { document.removeEventListener(n, first, true); }); }
 
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
-    if (on) { stop(); ls(KEY_OFF, '1'); }
-    else { on = true; ls(KEY_OFF, null); play(); show(); }
+    if (!off && !audio.paused) stop(true);           // 끄기: 저장, 새로고침·다른 글에서도 꺼짐
+    else { off = false; ls(KEY_OFF, null); audio.volume = 0; play(); show(); }
   });
-  audio.addEventListener('play', function () { if (!on) audio.pause(); show(); });
+  audio.addEventListener('play', function () { if (off) audio.pause(); show(); });
   audio.addEventListener('pause', show);
 
-  // 유튜브 영상을 누르거나(iframe으로 초점 이동) 다른 탭으로 가면 끔. 저절로 다시 켜지지 않음
+  // 글 속 유튜브를 누르면(iframe으로 초점 이동) 잠시 멈추고, 다른 탭에서 돌아오면 이어서 (끈 사람은 제외)
+  var held = false;
   window.addEventListener('blur', function () {
-    setTimeout(function () { var a = document.activeElement; if (on && a && a.tagName === 'IFRAME') stop(); }, 0);
+    setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME' && !audio.paused) { held = 'video'; audio.pause(); } }, 0);
   });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && on) stop(); });
-  window.addEventListener('pagehide', function () { if (on && audio.currentTime) ss(KEY_POS, String(audio.currentTime)); audio.pause(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (!audio.paused) { held = held || 'tab'; audio.pause(); } }
+    else if (held === 'tab' && !off) { held = false; play(); }
+  });
+  window.addEventListener('pagehide', function () { if (audio.currentTime) ss(KEY_POS, String(audio.currentTime)); });
+
+  if (!off) play();                                  // 들어오자마자 재생 (막히면 첫 손길에)
 
   show();
   (document.body || document.documentElement).appendChild(btn);
