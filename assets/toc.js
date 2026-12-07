@@ -94,6 +94,20 @@ var TOC = {
     if (mq.matches && nav.classList.contains('is-open') && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== btn) btn.click();
   });
   (mq.addEventListener ? mq.addEventListener('change', layout) : mq.addListener(layout));
+  // 홈에서 #순례길 준비·#음식·#포르투 같은 칸으로 가면 목차의 현재 표시도 그 칸으로
+  if (isHome) {
+    var topA = nav.querySelector('.hk-toc-top');
+    var spot = function () {
+      var hit = null;
+      nav.querySelectorAll('.hk-toc-link[href]').forEach(function (a) {
+        var on = location.hash && a.hash === location.hash; if (on) hit = a;
+        if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      if (hit) topA.removeAttribute('aria-current'); else topA.setAttribute('aria-current', 'page');
+      var sr = topA.querySelector('.hk-sr'); if (sr) sr.hidden = !!hit;
+    };
+    window.addEventListener('hashchange', spot); spot();
+  }
   layout();
 
   // ── 2) 홈: 32일 기록 · 보조 입구

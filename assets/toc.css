@@ -29,8 +29,9 @@
 .hk-day[aria-current="page"] .hk-tt::before{content:"● ";color:var(--hk-terra);font-size:10px;vertical-align:2px}
 .hk-grp.is-here>.hk-grp-btn{font-weight:700}
 .hk-day[aria-current="page"] .hk-step{color:var(--hk-terra)}
+.hk-toc-link[aria-current="location"]{font-weight:700}
 .hk-toc-top[aria-current="page"]{color:var(--hk-ink);font-weight:700}
-.hk-toc-top[aria-current="page"]::before{content:"●";color:var(--hk-terra);font-size:10px}
+.hk-toc-top[aria-current="page"]::before,.hk-toc-link[aria-current="location"]::before{content:"●";color:var(--hk-terra);font-size:10px}
 .hk-soon{display:block;padding-left:68px;color:var(--hk-ink2)}
 .hk-all{display:block;padding-left:68px;color:var(--hk-blue);text-decoration:underline!important;text-underline-offset:3px}
 .hk-toc-link.is-soon{color:var(--hk-ink2);font-weight:400;cursor:default}
@@ -63,12 +64,14 @@ body.hk-has-toc{padding-left:248px}
   .hk-close:active{transform:scale(.97)}
   .hk-x{position:relative;width:12px;height:12px}.hk-x::before,.hk-x::after{content:"";position:absolute;left:-1px;right:-1px;top:5px;height:1.5px;background:currentColor;transform:rotate(45deg)}.hk-x::after{transform:rotate(-45deg)}
   .hk-toc{padding-top:12px}
+  .hk-day,.hk-all,.hk-soon{min-height:44px;box-sizing:border-box;align-content:center;padding-top:10px;padding-bottom:10px}
+  .hk-toc-btn{margin-left:14px}
   .hk-burger{display:flex;flex-direction:column;gap:3px;width:14px}.hk-burger i{height:1.5px;background:currentColor}
   .hk-shade{display:block;position:fixed;inset:0;z-index:29;background:rgba(43,37,32,.32)}
   .hk-shade[hidden]{display:none}
   html.hk-lock,html.hk-lock body{overflow:hidden}
 }
-@media (max-width:420px){.hk-toc-btn{margin-left:4px;padding:0 11px}.top .brand{font-size:18px}}
+@media (max-width:420px){.hk-toc-btn{margin-left:12px;padding:0 11px}.top .brand{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.hk-toc,.hk-toc.is-open,.hk-toc-btn,.hk-grp-btn::after{transition:none}}
 
 /* ── 홈: 다른 이야기 바로가기 (상자 대신 선) ── */
