@@ -22,7 +22,7 @@
     '.hk-bgm.on .eq i:nth-child(2){animation-delay:-.35s}.hk-bgm.on .eq i:nth-child(3){animation-delay:-.7s}' +
     '@keyframes hkeq{0%,100%{height:4px}50%{height:14px}}' +
     '.hk-bgm .t{white-space:nowrap}' +
-    '@media (max-width:600px){.hk-bgm{right:12px;bottom:12px;height:40px;font-size:13px}}' +
+    '@media (max-width:600px){.hk-bgm{right:12px;bottom:12px;height:44px;font-size:13px}}' +
     '@media (prefers-reduced-motion:reduce){.hk-bgm.on .eq i{animation:none;height:10px}}';
   document.head.appendChild(css);
 

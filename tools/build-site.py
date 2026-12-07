@@ -83,7 +83,7 @@ head = re.sub(r'(<meta name="theme-color" content=")[^"]*', lambda m: m.group(1)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="(?:style|paper|home|main)\.css[^"]*">', '', head)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^"]*">', '', head)
 head = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">',
-              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="main.css?v=2">', head, 1)
+              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="main.css?v=3">', head, 1)
 open('index.html', 'w').write(head + body)
 
 # ── 2) 글마다 ──

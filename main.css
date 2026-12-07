@@ -52,9 +52,9 @@ a:hover .arr{transform:translateX(3px)}
 .photos .tag{position:absolute;z-index:2;background:var(--paper);border-radius:999px;padding:8px 16px;font:700 16px/1 "Gowun Batang",serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.25)}
 .photos .t1{left:16px;top:16px;color:var(--terra)}
 .photos .t2{right:20px;bottom:20px;color:var(--blue)}
-[data-enter]{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-[data-enter="2"]{animation-delay:.12s}[data-enter="3"]{animation-delay:.24s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+[data-enter]{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+[data-enter="2"]{animation-delay:.05s}[data-enter="3"]{animation-delay:.1s}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}} /* 글은 처음부터 보이게(투명 시작 X) */
 @media (prefers-reduced-motion:reduce){[data-enter]{animation:none}}
 
 /* 아줄레주 띠 */
@@ -149,4 +149,29 @@ footer .visits .sep{color:var(--line)}
   .topic .meta{font-size:12px;margin-top:10px}
   .topic .chip{display:none}
   .tile b{font-size:18px}.tile span{font-size:12px;line-height:1.4;display:block}.tile div{left:14px;right:12px;bottom:12px}
+}
+
+/* 2026-12-07 디자인 스킬 점검(web-design-guidelines·emil-design-eng·ui-ux-pro-max): 읽기·누르기 편하게 */
+body{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{text-wrap:balance}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(43,37,32,.08)}
+.yt,.btn.terra{background:#b5562f}
+.yt:hover{background:#a63f25}
+.photos .t1,footer .visits b{color:#a63f25}
+.tile{background:#5b4a39}
+.more,footer a{display:inline-block;padding:8px 0}
+.btn,.yt,.card,.tile{transition:transform .16s cubic-bezier(.23,1,.32,1),background .16s}
+.btn:active,.yt:active{transform:scale(.97)}
+.card:active,.tile:active{transform:scale(.985)}
+@media (hover:none){.card:hover:not(:active),.btn:hover:not(:active),.yt:hover:not(:active){transform:none}.card:hover .img img,.tile:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media (max-width:860px){
+  .top .wrap{height:auto;flex-wrap:wrap;gap:0 16px;padding-top:8px}
+  .brand{min-height:44px}
+  .nav{display:flex;order:3;width:100%;gap:0;justify-content:space-between}
+  .nav a{flex:1;text-align:center;padding:11px 0;line-height:22px;font-weight:500;color:var(--ink)}
+  .topic{scroll-margin-top:72px}.topic:first-child{scroll-margin-top:124px}#about,#recent{scroll-margin-top:96px}
+  .topic .meta{font-size:13.5px}
+  .tile b{font-size:19px}.tile span{font-size:14px;opacity:1;text-wrap:balance}
+  .tile::after{background:linear-gradient(180deg,transparent 25%,rgba(30,20,10,.74))}
 }

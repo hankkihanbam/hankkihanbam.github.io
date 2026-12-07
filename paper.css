@@ -191,3 +191,15 @@ footer a:hover { color: #C8643B; }
 footer .credit { color: #8a7f74; }
 footer .visits { border-color: #E4D8C4; color: #6B6158; }
 footer .visits b { color: #C8643B; }
+
+/* 2026-12-07 디자인 스킬 점검: 작은 글씨 키우고 흐린 글씨 진하게, 링크 누르는 칸 넓게 */
+a, button { touch-action: manipulation; }
+footer .credit { color: #6B6158; font-size: 13.5px; }
+footer .visits b { color: #a63f25; }
+footer a { display: inline-block; padding: 8px 0; }
+body .related li { margin: 0; }
+body .related li > a, body .related .all a { display: inline-block; padding: 9px 0; }
+body .related .li-k { font-size: 14px; }
+body .article-hero .tag a { display: inline-block; padding: 8px 0; }
+.btn:active { transform: scale(.97); }
+@media (hover: none) { .shot:hover img, .frame:hover img, a:hover .frame img { transform: none; } }
