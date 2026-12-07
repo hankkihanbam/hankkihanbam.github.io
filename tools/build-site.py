@@ -83,7 +83,7 @@ head = re.sub(r'(<meta name="theme-color" content=")[^"]*', lambda m: m.group(1)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="(?:style|paper|home|main)\.css[^"]*">', '', head)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^"]*">', '', head)
 head = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">',
-              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="main.css?v=1">', head, 1)
+              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="main.css?v=2">', head, 1)
 open('index.html', 'w').write(head + body)
 
 # ── 2) 글마다 ──
@@ -94,7 +94,7 @@ for p in POSTS:
     s = re.sub(r'(<section class="article-hero">.*?<div class="tag">).*?(</div>)', lambda m: m.group(1) + label + m.group(2), s, 1, re.S)
     s = re.sub(r'<nav class="nav" aria-label="주 메뉴">.*?</nav>', lambda m: '<nav class="nav" aria-label="주 메뉴">\n        <a href="../#topics">모든 글</a>\n        <a href="' + YT + '" target="_blank" rel="noopener">유튜브</a>\n      </nav>', s, 1, re.S)
     same = [q for q in POSTS if q is not p and q['cat'] == p['cat']]
-    other = [q for q in POSTS if q is not p and q['cat'] != p['cat'] and q['cat'] != 'about']
+    other = [q for q in POSTS if q is not p and q['cat'] != p['cat'] and q['cat'] not in ('about', 'porto-startup')]
     pick = (same + other)[:3]
     title = '이어서 읽기'
     li = '\n'.join(f'''          <li><a href="{q['file']}.html">{e(q['title'])}</a> <span class="li-k">{kind(q)}</span></li>''' for q in pick)

@@ -77,7 +77,7 @@ a:hover .arr{transform:translateX(3px)}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--ink2)}
 .chip{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px}
 .c-food{background:#F7E1D5;color:#9A4321}.c-camino-trip,.c-camino-info{background:#DDE6F3;color:var(--blue)}
-.c-travel,.c-trips,.c-outdoor,.c-about{background:#F8EBC8;color:#7A5A12}
+.c-travel,.c-trips,.c-outdoor,.c-about,.c-porto-startup{background:#F8EBC8;color:#7A5A12}
 .card h3{margin-top:10px;font:700 21px/1.45 "Gowun Batang",serif;word-break:keep-all}
 .card p{margin-top:6px;font-size:15px;color:var(--ink2);word-break:keep-all}
 
