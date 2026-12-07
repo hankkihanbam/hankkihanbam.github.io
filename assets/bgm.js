@@ -1,7 +1,7 @@
 // 블로그 배경 노래 (2026-12-06): 한끼한밤 테마곡 "한 걸음씩, 여기까지"
-// - 브라우저가 소리 자동재생을 막으므로, 첫 터치·클릭·키 입력 때 작은 소리로 시작
-// - 오른쪽 아래 둥근 버튼으로 켜고 끔. 끄면 다음 방문에도 꺼진 채로 기억(localStorage)
-// - 다른 글로 옮겨도 이어서 재생(sessionStorage에 재생 위치 저장)
+// - 2026-12-07: 자동 재생 없음. 오른쪽 아래 버튼을 직접 눌렀을 때만 재생
+// - 오른쪽 아래 둥근 버튼으로 켜고 끔
+// - 다른 글로 옮기면 멈춤. 다시 누르면 듣던 곳부터 이어서(sessionStorage에 재생 위치 저장)
 // - 글 속 유튜브 영상을 누르거나 다른 탭으로 가면 잠시 멈춤
 (function () {
   var me = document.currentScript;
@@ -71,17 +71,8 @@
     else { wanted = false; ls(KEY_OFF, '1'); pause(); }
   });
 
-  // 첫 손길에 시작 (껐던 사람은 제외)
-  var evs = ['pointerdown', 'touchstart', 'keydown'];
-  function first(e) {
-    evs.forEach(function (n) { document.removeEventListener(n, first, true); });
-    if (btn.contains(e.target)) return;
-    if (wanted && audio.paused) play();
-  }
-  if (wanted) evs.forEach(function (n) { document.addEventListener(n, first, true); });
-
-  // 이전 글에서 이미 듣고 있던 사람은 바로 이어서 시도 (막히면 첫 손길에 시작)
-  if (wanted && ss(KEY_POS)) play();
+  // 자동 재생 없음: 첫 터치·다른 글로 이동 때 저절로 켜지지 않음. 버튼을 직접 눌러야만 재생
+  wanted = false;
 
   // 유튜브 영상 누르면(iframe으로 초점 이동) 멈추고, 다른 탭 가면 멈춤
   window.addEventListener('blur', function () {
