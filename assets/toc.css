@@ -22,6 +22,9 @@
 .hk-grp-btn[aria-expanded="true"]::after{transform:rotate(-135deg) translateY(-2px)}
 .hk-count{font-size:13px;font-weight:400;color:var(--hk-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hk-days{margin:0 0 12px!important}
+.hk-sublist{margin:0 0 8px!important;padding-left:12px!important}
+.hk-sub>.hk-grp-btn{font-size:14px;min-height:44px;border-top:1px dashed var(--hk-line)}
+.hk-sub:first-child>.hk-grp-btn{border-top:0}
 .hk-day,.hk-soon,.hk-all{display:grid;grid-template-columns:52px 1fr;gap:0 8px;padding:7px 8px;font-size:14px;line-height:1.45}
 .hk-day .hk-step,.hk-soon .hk-step{font-size:13px;color:var(--hk-ink2);font-variant-numeric:tabular-nums;padding-top:1px}
 .hk-day .hk-ext{grid-column:2}

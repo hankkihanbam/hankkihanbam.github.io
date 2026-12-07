@@ -1,5 +1,5 @@
 // 한끼한밤 목차 (2026-12-07)
-// ── 새 편을 올리면 아래 TOC.camino 에 한 줄만 추가하세요. 홈 '32일 기록', 왼쪽/모바일 목차, 글 끝 이전·다음이 모두 여기서 만들어집니다.
+// ── 순례길 새 편을 올리면 아래 TOC.camino 에 한 줄만 추가하세요. 홈 '32일 기록', 왼쪽/모바일 목차, 글 끝 이전·다음이 모두 여기서 만들어집니다.
 //    href: 사이트 안 글은 'posts/파일.html' (앞에 / 없이), 유튜브만 있는 편은 전체 주소 + ext:true
 //    예약·비공개 편은 넣지 않습니다(실제로 공개된 것만). 마지막 편 다음엔 '다음 편 준비 중' 한 줄만 보입니다.
 var TOC = {
@@ -8,6 +8,14 @@ var TOC = {
     { step: '출발 전', title: '파리 첫날, 한숨도 안 자고 15km', href: 'posts/long-02-paris.html' },
     { step: '출발 전', title: '파리에서 생장까지, 기차 두 번', href: 'posts/long-03-saint-jean.html' },
     { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'posts/long-04-pyrenees.html' }
+  ],
+  // 왼쪽·모바일 목차 '여행기' 아래 여행 묶음. 이름은 '연도 두자리월 여행명'. 새 여행(예: 제주)은 글이 공개된 뒤에만 한 묶음 추가.
+  trips: [
+    { id: 'camino', label: '2025 08월 산티아고 순례길 32일', items: 'camino', all: '#camino-32' },
+    { id: 'fuji', label: '2026 08월 후지산', items: [
+      { step: '1편', title: '후지산 요시다길', href: 'posts/fuji-01-climb.html' },
+      { step: '2편', title: '가와구치코 로손', href: 'posts/fuji-02-lawson.html' }
+    ] }
   ],
   more: [
     { title: '순례길 준비', sub: '준비물·숙소·식당 메뉴', href: '#camino-info' },
@@ -29,25 +37,34 @@ var TOC = {
   var extMark = '<span class="hk-ext">영상<span class="hk-sr"> (유튜브, 새 창)</span></span>';
   var pending = true; // 순례길 32일 중 아직 안 올린 날이 남아 있으면 true. 마지막 편까지 올리면 false 로
 
+  var isCur = function (c) { return !c.ext && norm(url(c.href)) === here; };
+  TOC.trips.forEach(function (t) { if (t.items === 'camino') t.items = TOC.camino; });
   function link(c, cls) {
-    var a = '<a class="' + cls + '" href="' + esc(url(c.href)) + '"' + (c.ext ? ext : '') + (TOC.camino.indexOf(c) === cur ? ' aria-current="page"' : '') + '>' + (TOC.camino.indexOf(c) === cur ? '<span class="hk-sr">현재 글: </span>' : '');
+    var on = isCur(c);
+    var a = '<a class="' + cls + '" href="' + esc(url(c.href)) + '"' + (c.ext ? ext : '') + (on ? ' aria-current="page"' : '') + '>' + (on ? '<span class="hk-sr">현재 글: </span>' : '');
     return a + '<span class="hk-step">' + esc(c.step) + '</span><span class="hk-tt">' + esc(c.title) + '</span>' + (c.ext ? extMark : '') + '</a>';
   }
 
   // ── 1) 목차 (PC 왼쪽 고정 / 모바일 버튼으로 열기)
-  var open32 = cur >= 0;
+  var tripHere = TOC.trips.map(function (t) { return t.items.some(isCur); });
+  var openTrips = tripHere.indexOf(true) >= 0;
+  var tripsHtml = TOC.trips.map(function (t, i) {
+    var id = 'hk-toc-' + t.id, o = tripHere[i];
+    return '<li class="hk-grp hk-sub' + (o ? ' is-here' : '') + '"><button type="button" class="hk-grp-btn" aria-expanded="' + o + '" aria-controls="' + id + '">' + esc(t.label) + '</button>' +
+      '<ol class="hk-days" id="' + id + '"' + (o ? '' : ' hidden') + '>' +
+      t.items.map(function (c) { return '<li>' + link(c, 'hk-day') + '</li>'; }).join('') +
+      (t.items === TOC.camino && pending ? '<li class="hk-soon">다음 편 준비 중</li>' : '') +
+      (t.all ? '<li><a class="hk-all" href="' + esc(url(t.all)) + '">공개된 기록 한눈에 보기</a></li>' : '') +
+      '</ol></li>';
+  }).join('');
   var nav = document.createElement('nav');
   nav.className = 'hk-toc'; nav.id = 'hk-toc'; nav.setAttribute('aria-label', '목차');
   nav.innerHTML =
     '<div class="hk-toc-head"><p class="hk-toc-h">목차</p><button type="button" class="hk-close">닫기<span class="hk-x" aria-hidden="true"></span></button></div>' +
     '<ul class="hk-toc-list">' +
     '<li><a class="hk-toc-top" href="' + esc(ROOT.href) + '"' + (isHome ? ' aria-current="page"' : '') + '>' + (isHome ? '<span class="hk-sr">현재 페이지: </span>' : '') + '처음으로</a></li>' +
-    '<li class="hk-grp' + (cur >= 0 ? ' is-here' : '') + '"><button type="button" class="hk-grp-btn" aria-expanded="' + open32 + '" aria-controls="hk-toc-32">순례길 32일</button>' +
-    '<ol class="hk-days" id="hk-toc-32"' + (open32 ? '' : ' hidden') + '>' +
-    TOC.camino.map(function (c) { return '<li>' + link(c, 'hk-day') + '</li>'; }).join('') +
-    (pending ? '<li class="hk-soon">다음 편 준비 중</li>' : '') +
-    '<li><a class="hk-all" href="' + esc(url('#camino-32')) + '">공개된 기록 한눈에 보기</a></li>' +
-    '</ol></li>' +
+    '<li class="hk-grp hk-trips' + (openTrips ? ' is-here' : '') + '"><button type="button" class="hk-grp-btn" aria-expanded="' + openTrips + '" aria-controls="hk-toc-trips">여행기</button>' +
+    '<ul class="hk-sublist" id="hk-toc-trips"' + (openTrips ? '' : ' hidden') + '>' + tripsHtml + '</ul></li>' +
     TOC.more.map(function (m) {
       return '<li>' + (m.href ? '<a class="hk-toc-link" href="' + esc(url(m.href)) + '">' + esc(m.title) + '</a>'
         : '<span class="hk-toc-link is-soon">' + esc(m.title) + '<small>준비 중</small></span>') + '</li>';
@@ -56,10 +73,11 @@ var TOC = {
   document.body.appendChild(nav);
   document.body.classList.add('hk-has-toc');
 
-  var grpBtn = nav.querySelector('.hk-grp-btn'), days = nav.querySelector('#hk-toc-32');
-  grpBtn.addEventListener('click', function () {
-    var o = grpBtn.getAttribute('aria-expanded') !== 'true';
-    grpBtn.setAttribute('aria-expanded', o); days.hidden = !o;
+  nav.querySelectorAll('.hk-grp-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var o = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o;
+    });
   });
 
   // 모바일: 머리줄에 '목차' 버튼
