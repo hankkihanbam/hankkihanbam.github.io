@@ -54,6 +54,16 @@
   },
   "posts": [
     {
+      "file": "long-04-pyrenees",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "4분",
+      "date": "2026-12-07",
+      "title": "피레네 25km, 순례길 첫날",
+      "sub": "무릎 수술 넉 달 뒤, 비와 안개 속 나폴레옹 길",
+      "thumb": "long04-hero.jpg"
+    },
+    {
       "file": "porto-note-01",
       "cat": "porto-startup",
       "kind": "note",

@@ -7,7 +7,7 @@ var TOC = {
   camino: [
     { step: '출발 전', title: '파리 첫날, 한숨도 안 자고 15km', href: 'posts/long-02-paris.html' },
     { step: '출발 전', title: '파리에서 생장까지, 기차 두 번', href: 'posts/long-03-saint-jean.html' },
-    { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'https://www.youtube.com/watch?v=EWjlCwRx_VI', ext: true }
+    { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'posts/long-04-pyrenees.html' }
   ],
   more: [
     { title: '순례길 준비', sub: '준비물·숙소·식당 메뉴', href: '#camino-info' },
