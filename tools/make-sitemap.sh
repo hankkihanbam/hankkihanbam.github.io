@@ -22,7 +22,7 @@ B='https://hankkihanbam.github.io'; items=[]
 for p in glob.glob('posts/*.html'):
     s=open(p).read(); m=re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)
     if not m: continue
-    d=json.loads(m.group(1)); t=datetime.datetime.fromisoformat(d['datePublished'])
+    d=json.loads(m.group(1)); t=datetime.datetime.fromisoformat(d['datePublished'].replace('Z','+00:00'))
     items.append((t,d))
 items.sort(key=lambda x:x[0],reverse=True)
 e=lambda x:html.escape(x,quote=False)
