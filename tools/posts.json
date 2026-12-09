@@ -54,6 +54,15 @@
   },
   "posts": [
     {
+      "file": "10-orange",
+      "cat": "food",
+      "kind": "short",
+      "date": "2026-12-09",
+      "title": "오렌지 이름에 숨은 나라, 포르투갈",
+      "sub": "포르토칼리, 포르타칼, 그리고 정작 포르투갈에선 라란자",
+      "thumb": "n07-hero.jpg"
+    },
+    {
       "file": "card-05-credencial",
       "cat": "camino-info",
       "kind": "card",

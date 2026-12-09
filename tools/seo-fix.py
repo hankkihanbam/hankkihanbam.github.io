@@ -26,6 +26,7 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/card-05-credencial.html':'산티아고 순례길 크레덴시알 받는 곳·도장 규칙, 순례자 여권 쓰는 법 | 한끼한밤',
 'posts/long-03-saint-jean.html':'파리에서 생장 가는 법, 기차 두 번이면 순례길 출발선 | 한끼한밤',
 'posts/09-konpeito.html':'별사탕 유래, 건빵 속 별사탕의 뿌리는 포르투갈 | 한끼한밤',
+'posts/10-orange.html':'오렌지 어원, 그리스어 포르토칼리에 숨은 나라 포르투갈 | 한끼한밤',
 }
 def git(fmt,f,first=False):
     out=subprocess.run(['git','log',f'--format={fmt}','--',f],capture_output=True,text=True).stdout.split()
