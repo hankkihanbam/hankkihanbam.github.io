@@ -23,6 +23,7 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/long-02-paris.html':'파리 공항 택시 정찰제 56유로인데 200유로 낸 날, 순례길 여행기 | 한끼한밤',
 'posts/card-03-albergue.html':'순례길 알베르게 처음 가면 놀라는 것, 공립·사립·소등 시간 | 한끼한밤',
 'posts/card-04-9meals.html':'산티아고 순례길 음식, 32일 동안 먹은 9끼 실제 사진 | 한끼한밤',
+'posts/card-05-credencial.html':'산티아고 순례길 크레덴시알 받는 곳·도장 규칙, 순례자 여권 쓰는 법 | 한끼한밤',
 'posts/long-03-saint-jean.html':'파리에서 생장 가는 법, 기차 두 번이면 순례길 출발선 | 한끼한밤',
 'posts/09-konpeito.html':'별사탕 유래, 건빵 속 별사탕의 뿌리는 포르투갈 | 한끼한밤',
 }

@@ -54,6 +54,16 @@
   },
   "posts": [
     {
+      "file": "card-05-credencial",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-07",
+      "title": "크레덴시알, 순례길 여권 쓰는 법",
+      "sub": "받는 곳부터 마지막 100km 도장 규칙까지",
+      "thumb": "card-05-credencial-1.jpg"
+    },
+    {
       "file": "fuji-02-lawson",
       "cat": "trips",
       "kind": "short",
