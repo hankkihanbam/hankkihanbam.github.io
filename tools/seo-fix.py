@@ -3,6 +3,8 @@ import re,glob,json,subprocess,html
 B='https://hankkihanbam.github.io'
 TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'index.html':'한끼한밤 | 직접 먹고 자 본 기록, 포르투갈 식당·숙소의 꿈',
+'posts/long-05-zubiri.html':'순례길 둘째 날 론세스바예스에서 수비리까지 21km, 슬리퍼로 걸은 하루 | 한끼한밤',
+'posts/card-06-dawn-dusk.html':'산티아고 순례길 하루 일과, 새벽 출발부터 저녁 소등까지 | 한끼한밤',
 'posts/01-tteokbokki.html':'떡볶이 유래, 원래 빨간 음식이 아니었다 | 한끼한밤',
 'posts/02-castella.html':'카스텔라 유래, 400년 전 바다를 건너온 빵 | 한끼한밤',
 'posts/03-eggtart.html':'에그타르트 유래, 1837년부터 지킨 레시피 | 한끼한밤',

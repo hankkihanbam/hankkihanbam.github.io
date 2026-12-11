@@ -54,6 +54,26 @@
   },
   "posts": [
     {
+      "file": "card-06-dawn-dusk",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-10",
+      "title": "순례길 하루, 새벽 출발 vs 저녁 휴식",
+      "sub": "6~7시 출발부터 밤 10시 소등까지",
+      "thumb": "card-06-dawn-dusk-1.jpg"
+    },
+    {
+      "file": "long-05-zubiri",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-10",
+      "title": "젖은 신발 대신 슬리퍼로 21km, 순례길 둘째 날",
+      "sub": "론세스바예스에서 수비리까지, 라 라비아 다리",
+      "thumb": "long05-hero.jpg"
+    },
+    {
       "file": "10-orange",
       "cat": "food",
       "kind": "short",
