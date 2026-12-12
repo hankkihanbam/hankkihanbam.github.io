@@ -219,7 +219,7 @@ html.js .nums .rv:nth-child(2){transition-delay:.08s}html.js .nums .rv:nth-child
 /* ── 태블릿·휴대폰 ── */
 @media (max-width:1000px){
   .nav{display:none}
-  .top .yt{margin-left:auto}
+  .sns{margin-left:auto}
 }
 @media (max-width:760px){
   body{font-size:16.5px}
@@ -266,3 +266,16 @@ html.js .nums .rv:nth-child(2){transition-delay:.08s}html.js .nums .rv:nth-child
 .yt::after,body.home .hk-toc-btn::after{content:"";position:absolute;inset:-4px -2px}
 footer a{padding:12px 0}
 body .hk-bgm .t{font-size:14px}
+
+/* 12-13 머리줄 인스타 버튼 (유튜브 옆) */
+.sns{display:flex;gap:8px;flex:none}
+@media (max-width:760px){
+  .top .wrap{gap:8px}
+  .sns{gap:6px}
+  .sns .yt,body.home .hk-toc-btn{padding:0 12px}
+}
+@media (max-width:374px){
+  .brand{gap:8px;font-size:16px}
+  body.home .hk-burger{display:none}
+  .sns .yt,body.home .hk-toc-btn{padding:0 11px}
+}

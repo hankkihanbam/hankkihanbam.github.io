@@ -84,7 +84,7 @@ head = re.sub(r'\n\s*<link rel="stylesheet" href="(?:style|paper|home|main)\.css
 head = re.sub(r'\n\s*<link rel="preconnect" href="https://cdn\.jsdelivr\.net"[^>]*>', '', head)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^"]*">', '', head)
 head = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">',
-              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">\n  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n  <link rel="stylesheet" href="main.css?v=5">', head, 1)
+              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">\n  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n  <link rel="stylesheet" href="main.css?v=6">', head, 1)
 open('index.html', 'w').write(head + body)
 
 # ── 2) 글마다 ──
