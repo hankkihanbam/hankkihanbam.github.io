@@ -29,10 +29,10 @@ def row(p, pre=''):
             <span class="r-txt"><b>{e(p['title'])}</b><small>{e(p['sub'])}</small><span class="r-meta"><span class="k k-{p['kind']}">{kind(p)}</span>{day(p)}</span></span>
           </a>''')
 
-# ── 1) 홈 ── (2026-11-29 밝은 포르투 톤 디자인, 스타일은 main.css)
+# ── 1) 홈 ── (2026-12-13 큰 사진·큰 글씨 디자인, 스타일은 main.css, 움직임은 assets/home.js. 옛 판: ../백업_홈_1213)
 DESC = '포르투갈에서 식당과 숙소를 여는 꿈을 위해 직접 먹어 보고 자 본 기록. 산티아고 순례길 800km의 음식과 잠자리 이야기를 영상과 글로 남깁니다.'
-TILE = {'food': 'cam4-custard.jpg', 'camino-trip': 'cam4-sunset.jpg', 'camino-info': 'cam3-coffee.jpg',
-        'travel': 'cam-leon.jpg', 'trips': 'cam-leon.jpg', 'outdoor': 'cam4-path.jpg'}
+TILE = {'food': 'h-paella-s.jpg', 'camino-trip': 'cam4-sunset.jpg', 'camino-info': 'cam3-coffee.jpg',
+        'travel': 'cam-leon.jpg', 'trips': 'fuji-climb-08.jpg', 'outdoor': 'cam4-path.jpg'}
 TILE_NAME = {'camino-trip': '2025 순례길 여행기', 'camino-info': '순례길 준비 정보'}
 TILE_SUB = {'food': '바다를 건너온 음식 이야기', 'camino-trip': '생장에서 산티아고까지 32일, 하루씩',
             'camino-info': '800km 걷고 알게 된 것', 'travel': '떠나기 전에 알면 좋은 것'}
@@ -56,7 +56,7 @@ def card(p):
 recent = '\n'.join(card(p) for p in [q for q in POSTS if q['cat'] != 'about'][:6])
 tiles = [(c['id'], c.get('img') or TILE.get(c['id'], 'cam4-path.jpg'), TILE_NAME.get(c['id'], c['name']),
           c.get('tile') or TILE_SUB.get(c['id'], f"{cnt[c['id']]}편")) for c in shown]
-tiles.append(('about', 'cam-beer.jpg', '처음 오셨나요?', '누가, 무엇을, 왜'))
+tiles.append(('about', 'h-two-s.jpg', '처음 오셨나요?', '누가, 무엇을, 왜'))
 odd = (len(tiles) - 1) % 2 == 1
 tile_html = '\n'.join(
     f'      <a class="tile{" wide last-odd" if odd and i == len(tiles) - 1 else ""}" href="#{t[0]}">'
@@ -71,19 +71,20 @@ for c in shown:
         f'      <div class="grid">\n{rows}\n      </div>\n'
         f'    </section>')
 about = next((p for p in POSTS if p['cat'] == 'about'), None)
-about_link = f'<a class="btn sub" href="posts/{about["file"]}.html">채널 소개 카드 <span class="arr">→</span></a>' if about else ''
+about_link = f'<a class="btn ghost" href="posts/{about["file"]}.html">채널 소개 카드</a>' if about else ''
 
 BODY = open(os.path.join(ROOT, 'tools', 'home-template.html')).read()
 body = (BODY.replace('{{NAVS}}', navs).replace('{{RECENT}}', recent).replace('{{TILES}}', tile_html)
             .replace('{{TOPICS}}', '\n'.join(topics)).replace('{{ABOUT_LINK}}', about_link)
             .replace('{{YT}}', YT).replace('{{IG}}', IG))
 head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + DESC, head, 1)
-head = re.sub(r'(<meta name="theme-color" content=")[^"]*', lambda m: m.group(1) + '#FBF6EC', head, 1)
+head = re.sub(r'(<meta name="theme-color" content=")[^"]*', lambda m: m.group(1) + '#14110E', head, 1)
 # 홈은 main.css 하나만 (글 페이지용 style/paper/home.css·pretendard 빼기)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="(?:style|paper|home|main)\.css[^"]*">', '', head)
+head = re.sub(r'\n\s*<link rel="preconnect" href="https://cdn\.jsdelivr\.net"[^>]*>', '', head)
 head = re.sub(r'\n\s*<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard[^"]*">', '', head)
 head = re.sub(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*" rel="stylesheet">',
-              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="main.css?v=3">', head, 1)
+              lambda m: '<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">\n  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">\n  <link rel="stylesheet" href="main.css?v=5">', head, 1)
 open('index.html', 'w').write(head + body)
 
 # ── 2) 글마다 ──

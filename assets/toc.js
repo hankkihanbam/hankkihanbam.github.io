@@ -7,7 +7,8 @@ var TOC = {
   camino: [
     { step: '출발 전', title: '파리 첫날, 한숨도 안 자고 15km', href: 'posts/long-02-paris.html' },
     { step: '출발 전', title: '파리에서 생장까지, 기차 두 번', href: 'posts/long-03-saint-jean.html' },
-    { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'posts/long-04-pyrenees.html' }
+    { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'posts/long-04-pyrenees.html' },
+    { step: 'Day 2', day: 2, title: '젖은 신발 대신 슬리퍼로 21km', href: 'posts/long-05-zubiri.html' }
   ],
   // 왼쪽·모바일 목차 '여행기' 아래 여행 묶음. 이름은 '연도 두자리월 여행명'. 새 여행(예: 제주)은 글이 공개된 뒤에만 한 묶음 추가.
   trips: [
