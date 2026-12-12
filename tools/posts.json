@@ -54,6 +54,15 @@
   },
   "posts": [
     {
+      "file": "11-tea",
+      "cat": "food",
+      "kind": "short",
+      "date": "2026-12-12",
+      "title": "영국 홍차 유행 뒤에 숨은 포르투갈 공주",
+      "sub": "1662년 결혼, 지참금 봄베이, 그리고 차(chá)",
+      "thumb": "n08-hero.jpg"
+    },
+    {
       "file": "card-06-dawn-dusk",
       "cat": "camino-info",
       "kind": "card",
