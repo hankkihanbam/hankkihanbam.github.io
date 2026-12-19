@@ -54,6 +54,26 @@
   },
   "posts": [
     {
+      "file": "long-07-puente-la-reina",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-17",
+      "title": "노래 틀고 걷다 울컥한 23km, 순례길 넷째 날",
+      "sub": "팜플로나에서 푸엔테 라 레이나까지, 용서의 언덕",
+      "thumb": "long07-hero.jpg"
+    },
+    {
+      "file": "long-06-pamplona",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-14",
+      "title": "사흘 만의 햇살, 팜플로나 광장에서 병째 마신 와인",
+      "sub": "수비리에서 팜플로나까지, 순례길 셋째 날",
+      "thumb": "long06-hero.jpg"
+    },
+    {
       "file": "11-tea",
       "cat": "food",
       "kind": "short",
