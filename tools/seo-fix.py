@@ -32,6 +32,8 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/09-konpeito.html':'별사탕 유래, 건빵 속 별사탕의 뿌리는 포르투갈 | 한끼한밤',
 'posts/10-orange.html':'오렌지 어원, 그리스어 포르토칼리에 숨은 나라 포르투갈 | 한끼한밤',
 'posts/11-tea.html':'영국 홍차 유행과 포르투갈 공주 카타리나, 1662년 결혼과 차 | 한끼한밤',
+'posts/12-couvert.html':'포르투갈 쿠베르(couvert), 식당 빵·올리브 안 먹으면 돈 안 내도 될까 | 한끼한밤',
+'posts/13-paris-taxi.html':'파리 공항 택시 요금, 샤를 드골 정액 56·65유로인데 200유로 낸 이유 | 한끼한밤',
 }
 def git(fmt,f,first=False):
     out=subprocess.run(['git','log',f'--format={fmt}','--',f],capture_output=True,text=True).stdout.split()
