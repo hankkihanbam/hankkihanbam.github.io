@@ -63,13 +63,14 @@
       "thumb": "n10-hero.jpg"
     },
     {
-      "file": "12-couvert",
-      "cat": "travel",
-      "kind": "short",
-      "date": "2026-12-16",
-      "title": "포르투갈 식당, 안 시킨 빵도 먹으면 돈입니다",
-      "sub": "쿠베르, 손대지 않고 돌려보내면 안 내도 돼요",
-      "thumb": "n09-hero.jpg"
+      "file": "card-08-meseta",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-17",
+      "title": "메세타, 끝없는 밀밭의 하루",
+      "sub": "새벽부터 노을까지, 밀밭과 직선 길",
+      "thumb": "card-08-meseta-1.jpg"
     },
     {
       "file": "long-07-puente-la-reina",
@@ -80,6 +81,25 @@
       "title": "노래 틀고 걷다 울컥한 23km, 순례길 넷째 날",
       "sub": "팜플로나에서 푸엔테 라 레이나까지, 용서의 언덕",
       "thumb": "long07-hero.jpg"
+    },
+    {
+      "file": "12-couvert",
+      "cat": "travel",
+      "kind": "short",
+      "date": "2026-12-16",
+      "title": "포르투갈 식당, 안 시킨 빵도 먹으면 돈입니다",
+      "sub": "쿠베르, 손대지 않고 돌려보내면 안 내도 돼요",
+      "thumb": "n09-hero.jpg"
+    },
+    {
+      "file": "card-07-meal-times",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-14",
+      "title": "스페인 식당 시간표, 점심 2시 · 저녁 9시쯤",
+      "sub": "점심 2시 · 저녁 9시쯤, 빈 시간엔 바로",
+      "thumb": "card-07-meal-times-1.jpg"
     },
     {
       "file": "long-06-pamplona",

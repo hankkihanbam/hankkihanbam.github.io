@@ -34,6 +34,8 @@ TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'posts/11-tea.html':'영국 홍차 유행과 포르투갈 공주 카타리나, 1662년 결혼과 차 | 한끼한밤',
 'posts/12-couvert.html':'포르투갈 쿠베르(couvert), 식당 빵·올리브 안 먹으면 돈 안 내도 될까 | 한끼한밤',
 'posts/13-paris-taxi.html':'파리 공항 택시 요금, 샤를 드골 정액 56·65유로인데 200유로 낸 이유 | 한끼한밤',
+'posts/card-07-meal-times.html':'스페인 식당 시간, 점심 2시·저녁 9시 시에스타와 메뉴 델 디아 | 한끼한밤',
+'posts/card-08-meseta.html':'산티아고 순례길 메세타, 부르고스 지나 끝없는 밀밭의 하루 | 한끼한밤',
 }
 def git(fmt,f,first=False):
     out=subprocess.run(['git','log',f'--format={fmt}','--',f],capture_output=True,text=True).stdout.split()
