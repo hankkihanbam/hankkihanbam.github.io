@@ -54,6 +54,16 @@
   },
   "posts": [
     {
+      "file": "japan-01-extra-day",
+      "cat": "trips",
+      "kind": "long",
+      "len": "10분",
+      "date": "2026-12-20",
+      "title": "일본 여행 마지막 날, 계획에 없던 하루가 생겼어요",
+      "sub": "도쿄·후지산, 그리고 비행기를 놓쳐 생긴 나리타의 밤",
+      "thumb": "jp-extra-hero.jpg"
+    },
+    {
       "file": "13-paris-taxi",
       "cat": "travel",
       "kind": "short",
