@@ -10,7 +10,8 @@ var TOC = {
     { step: 'Day 1', day: 1, title: '피레네 25km, 순례길 첫날', href: 'posts/long-04-pyrenees.html' },
     { step: 'Day 2', day: 2, title: '젖은 신발 대신 슬리퍼로 21km', href: 'posts/long-05-zubiri.html' },
     { step: 'Day 3', day: 3, title: '사흘 만의 햇살, 팜플로나 광장의 밤', href: 'posts/long-06-pamplona.html' },
-    { step: 'Day 4', day: 4, title: '노래 틀고 걷다 울컥한 23km', href: 'posts/long-07-puente-la-reina.html' }
+    { step: 'Day 4', day: 4, title: '노래 틀고 걷다 울컥한 23km', href: 'posts/long-07-puente-la-reina.html' },
+    { step: 'Day 5', day: 5, title: '처음으로 “오! 맛있다” 나온 점심', href: 'posts/long-08-estella.html' }
   ],
   // 왼쪽·모바일 목차 '여행기' 아래 여행 묶음. 이름은 '연도 두자리월 여행명'. 새 여행(예: 제주)은 글이 공개된 뒤에만 한 묶음 추가.
   trips: [

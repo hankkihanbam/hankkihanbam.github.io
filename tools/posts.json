@@ -54,6 +54,26 @@
   },
   "posts": [
     {
+      "file": "card-09-portuguese",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-21",
+      "title": "포르투갈길에서 쓸 포르투갈어 8마디",
+      "sub": "인사부터 계산, 빈 침대 묻는 말까지",
+      "thumb": "card-09-portuguese-1.jpg"
+    },
+    {
+      "file": "long-08-estella",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-21",
+      "title": "처음으로 “오! 맛있다” 나온 오징어 튀김, 순례길 다섯째 날",
+      "sub": "푸엔테 라 레이나에서 에스테야까지, 그리고 끌라라",
+      "thumb": "long08-hero.jpg"
+    },
+    {
       "file": "japan-01-extra-day",
       "cat": "trips",
       "kind": "long",
