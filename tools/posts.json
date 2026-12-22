@@ -54,6 +54,15 @@
   },
   "posts": [
     {
+      "file": "porto-note-02",
+      "cat": "porto-startup",
+      "kind": "note",
+      "date": "2026-12-22",
+      "title": "포르투 창업노트 02 | 한식당과 순례자 숙소, 어떤 자격이 필요할까?",
+      "sub": "조리사 자격증보다 먼저 신고, 시설, 위생 관리",
+      "thumb": "art-porto-02.jpg"
+    },
+    {
       "file": "card-09-portuguese",
       "cat": "camino-info",
       "kind": "card",
