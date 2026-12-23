@@ -54,6 +54,15 @@
   },
   "posts": [
     {
+      "file": "14-bacalhau",
+      "cat": "food",
+      "kind": "short",
+      "date": "2026-12-23",
+      "title": "포르투갈 크리스마스이브엔 케이크 대신 대구를 먹습니다",
+      "sub": "소금에 절여 말린 대구, 바칼랴우 이야기",
+      "thumb": "n14-hero.jpg"
+    },
+    {
       "file": "card-09-portuguese",
       "cat": "camino-info",
       "kind": "card",
