@@ -4,6 +4,8 @@ B='https://hankkihanbam.github.io'
 TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'index.html':'한끼한밤 | 직접 먹고 자 본 기록, 포르투갈 식당·숙소의 꿈',
 'posts/japan-01-extra-day.html':'일본 여행 마지막 날 비행기를 놓쳤다, 나리타에서 생긴 하루 | 한끼한밤',
+'posts/long-09-los-arcos.html':'에스테야에서 로스 아르코스까지 21km, 순례길 여섯째 날 이라체 와인 샘 | 한끼한밤',
+'posts/card-10-paris.html':'파리 하루 코스 사진 일기, 몽마르트르에서 에펠탑까지 걸어서 15km | 한끼한밤',
 'posts/long-08-estella.html':'푸엔테 라 레이나에서 에스테야까지 22km, 순례길 다섯째 날 오징어 튀김과 끌라라 | 한끼한밤',
 'posts/card-09-portuguese.html':'포르투갈 여행 포르투갈어 8마디와 발음, 포르투갈길 인사부터 계산까지 | 한끼한밤',
 'posts/long-07-puente-la-reina.html':'팜플로나에서 푸엔테 라 레이나까지 23km, 순례길 넷째 날 용서의 언덕 | 한끼한밤',

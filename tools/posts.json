@@ -54,6 +54,26 @@
   },
   "posts": [
     {
+      "file": "card-10-paris",
+      "cat": "camino-trip",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-24",
+      "title": "파리 첫날, 필름 감성 일기",
+      "sub": "몽마르트르에서 에펠탑까지, 걸어서 15km",
+      "thumb": "card-10-paris-1.jpg"
+    },
+    {
+      "file": "long-09-los-arcos",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "4분",
+      "date": "2026-12-24",
+      "title": "공짜 와인 샘을 그냥 지나쳤다, 순례길 여섯째 날",
+      "sub": "에스테야에서 로스 아르코스까지, 그리고 라면",
+      "thumb": "long09-hero.jpg"
+    },
+    {
       "file": "14-bacalhau",
       "cat": "food",
       "kind": "short",
