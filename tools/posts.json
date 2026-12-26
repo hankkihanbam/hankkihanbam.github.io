@@ -54,6 +54,15 @@
   },
   "posts": [
     {
+      "file": "15-porto-240km",
+      "cat": "camino-info",
+      "kind": "short",
+      "date": "2026-12-26",
+      "title": "산티아고 순례길, 포르투에서 시작하면 240km",
+      "sub": "보통 열흘에서 2주, 중앙길과 해안길",
+      "thumb": "n11-hero.jpg"
+    },
+    {
       "file": "card-10-paris",
       "cat": "camino-trip",
       "kind": "card",
