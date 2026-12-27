@@ -20,6 +20,9 @@ var TOC = {
     { id: 'fuji', label: '2026 08월 후지산', items: [
       { step: '1편', title: '후지산 요시다길', href: 'posts/fuji-01-climb.html' },
       { step: '2편', title: '가와구치코 로손', href: 'posts/fuji-02-lawson.html' }
+    ] },
+    { id: 'jeju', label: '2026 01월 제주', items: [
+      { step: '1편', title: '한라산 대신, 올레 16·17코스', href: 'posts/jeju-01-olle.html' }
     ] }
   ],
   more: [

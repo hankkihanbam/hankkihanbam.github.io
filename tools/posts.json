@@ -54,6 +54,16 @@
   },
   "posts": [
     {
+      "file": "jeju-01-olle",
+      "cat": "trips",
+      "kind": "long",
+      "len": "4분",
+      "date": "2026-12-27",
+      "title": "1월 제주, 한라산 대신 바닷길을 걸었어요",
+      "sub": "폭설로 막힌 날, 제주올레 16·17코스",
+      "thumb": "jeju01-hero.jpg"
+    },
+    {
       "file": "15-porto-240km",
       "cat": "camino-info",
       "kind": "short",
