@@ -54,6 +54,26 @@
   },
   "posts": [
     {
+      "file": "card-11-holy-year",
+      "cat": "camino-info",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-28",
+      "title": "2027 성년, 산티아고 출발 전 체크리스트",
+      "sub": "거룩한 문이 열리는 해, 시기·숙소·서류·도착 날",
+      "thumb": "card-11-holy-year-1.jpg"
+    },
+    {
+      "file": "long-10-logrono",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "4분",
+      "date": "2026-12-28",
+      "title": "700km 걸어온 미국인과 경쟁하듯 걸은 날, 순례길 일곱째 날",
+      "sub": "로스 아르코스에서 로그로뇨까지, 그리고 핀초스 골목",
+      "thumb": "long10-hero.jpg"
+    },
+    {
       "file": "jeju-01-olle",
       "cat": "trips",
       "kind": "long",
