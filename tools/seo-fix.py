@@ -3,6 +3,9 @@ import re,glob,json,subprocess,html
 B='https://hankkihanbam.github.io'
 TITLES={ # 검색 탭 제목(본문 제목 h1은 그대로)
 'index.html':'한끼한밤 | 직접 먹고 자 본 기록, 포르투갈 식당·숙소의 꿈',
+'posts/long-11-najera.html':'로그로뇨에서 나헤라까지 29.6km, 순례길 여덟째 날 포도밭길 | 한끼한밤',
+'posts/16-holy-door.html':'산티아고 대성당 거룩한 문, 2026년 12월 31일 열려요 (2027 성년) | 한끼한밤',
+'posts/card-12-look-back.html':'산티아고 순례길 32일 사진, 생장에서 대성당까지 다시 보는 장면 | 한끼한밤',
 'posts/long-10-logrono.html':'로스 아르코스에서 로그로뇨까지 27.7km, 순례길 일곱째 날 라우렐 거리 핀초스 | 한끼한밤',
 'posts/card-11-holy-year.html':'2027 산티아고 순례길 성년, 거룩한 문과 출발 전 체크리스트 4가지 | 한끼한밤',
 'posts/jeju-01-olle.html':'1월 제주 한라산 통제되면? 제주올레 16·17코스 하루 걷기 | 한끼한밤',

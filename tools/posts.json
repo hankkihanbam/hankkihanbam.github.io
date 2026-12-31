@@ -54,6 +54,35 @@
   },
   "posts": [
     {
+      "file": "card-12-look-back",
+      "cat": "camino-trip",
+      "kind": "card",
+      "len": "7장",
+      "date": "2026-12-31",
+      "title": "2025 순례길 32일, 다시 보는 장면",
+      "sub": "생장 조개껍데기부터 산티아고 광장까지, 사진 7장",
+      "thumb": "card-12-look-back-1.jpg"
+    },
+    {
+      "file": "long-11-najera",
+      "cat": "camino-trip",
+      "kind": "long",
+      "len": "3분",
+      "date": "2026-12-31",
+      "title": "도착하자마자 ‘이제 말이 없어’, 순례길 여덟째 날",
+      "sub": "로그로뇨에서 나헤라까지 29.6km, 붉은 흙 포도밭길",
+      "thumb": "long11-hero.jpg"
+    },
+    {
+      "file": "16-holy-door",
+      "cat": "camino-info",
+      "kind": "short",
+      "date": "2026-12-30",
+      "title": "12월 31일, 산티아고 대성당 ‘거룩한 문’이 열립니다",
+      "sub": "성년에만 열리는 문, 다음은 2032년",
+      "thumb": "n15-hero.jpg"
+    },
+    {
       "file": "card-11-holy-year",
       "cat": "camino-info",
       "kind": "card",
